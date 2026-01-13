@@ -197,6 +197,7 @@ module.exports = function (grunt)
                     'CC2023': '2023',
                     'CC2024': '2024',
                     'CC2025': '2025',
+                    'CC2026': '2026',
                 };
 
                 var folder_name = launch_config.host.hasOwnProperty('folder') ? launch_config.host.folder : '/Adobe ' + launch_config.host.name + ' ' + folder_family[launch_config.family];
@@ -281,6 +282,12 @@ module.exports = function (grunt)
                     families.push('CC2024');
                 }
 
+                // CC 2026 contains a mix of CEP 12 and CEP 13 so we need to set flags for both
+                if (launch_config.family === 'CC2026')
+                {
+                    families.push('CC2025');
+                }
+
                 grunt.verbose.or.write('Setting OS debug mode...');
 
                 async.each(families, function (family, callback)
@@ -303,6 +310,7 @@ module.exports = function (grunt)
                             'CC2023': path.join(process.env['HOME'], '/Library/Preferences/com.adobe.CSXS.11.plist'),
                             'CC2024': path.join(process.env['HOME'], '/Library/Preferences/com.adobe.CSXS.11.plist'),
                             'CC2025': path.join(process.env['HOME'], '/Library/Preferences/com.adobe.CSXS.12.plist'),
+                            'CC2026': path.join(process.env['HOME'], '/Library/Preferences/com.adobe.CSXS.13.plist'),
                         };
 
                         if (!PLIST.hasOwnProperty(family))
@@ -332,6 +340,7 @@ module.exports = function (grunt)
                             'CC2023': 'HKEY_CURRENT_USER\\Software\\Adobe\\CSXS.11\\',
                             'CC2024': 'HKEY_CURRENT_USER\\Software\\Adobe\\CSXS.11\\',
                             'CC2025': 'HKEY_CURRENT_USER\\Software\\Adobe\\CSXS.12\\',
+                            'CC2026': 'HKEY_CURRENT_USER\\Software\\Adobe\\CSXS.13\\',
                         };
 
                         if (!PLIST.hasOwnProperty(family))
